@@ -1087,7 +1087,6 @@ void AutomationClip::resolveAllIDs()
 					// Resolve track/parameter references (new external automation format)
 					for (const auto& ref : a->m_trackRefsToResolve)
 					{
-
 						// Find the track by index in the combined list
 						if (ref.trackIndex >= 0 && ref.trackIndex < static_cast<int>(l.size()))
 						{
@@ -1101,40 +1100,20 @@ void AutomationClip::resolveAllIDs()
 								auto instTrack = dynamic_cast<InstrumentTrack*>(targetTrack);
 								if (instTrack)
 								{
-									qDebug() << "Resolving automation for InstrumentTrack:" << instTrack->name() << "param:" << ref.paramName;
-
 									if (ref.paramName == "pitch")
 										model = instTrack->pitchModel();
 									else if (ref.paramName == "vol" || ref.paramName == "volume")
 										model = instTrack->volumeModel();
 									else if (ref.paramName == "pan" || ref.paramName == "panning")
 										model = instTrack->panningModel();
-
-									if (model)
-									{
-										qDebug() << "  -> Found model, adding to automation clip";
-									}
-									else
-									{
-										qDebug() << "  -> WARNING: Model is null for param:" << ref.paramName;
-									}
 								}
 							}
 							// TODO: Add support for other track types (SampleTrack, BBTrack, etc.)
 
 							if (model)
 							{
-								qDebug() << "Adding model to automation clip";
 								a->addObject(model, false);
 							}
-							else
-							{
-								qDebug() << "ERROR: Failed to resolve trackref=" << ref.trackIndex << " param=" << ref.paramName;
-							}
-						}
-						else
-						{
-							qDebug() << "ERROR: trackref" << ref.trackIndex << "out of range (list size:" << l.size() << ")";
 						}
 					}
 					a->m_trackRefsToResolve.clear();
